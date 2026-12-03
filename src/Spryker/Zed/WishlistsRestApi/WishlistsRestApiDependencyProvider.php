@@ -85,6 +85,8 @@ class WishlistsRestApiDependencyProvider extends AbstractBundleDependencyProvide
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\WishlistsRestApiExtension\Dependency\Plugin\RestWishlistItemsAttributesDeleteStrategyPluginInterface>
      */
     protected function getRestWishlistItemsAttributesDeleteStrategyPlugins(): array
@@ -102,6 +104,8 @@ class WishlistsRestApiDependencyProvider extends AbstractBundleDependencyProvide
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\WishlistsRestApiExtension\Dependency\Plugin\RestWishlistItemsAttributesUpdateStrategyPluginInterface>
      */
     protected function getRestWishlistItemsAttributesUpdateStrategyPlugins(): array

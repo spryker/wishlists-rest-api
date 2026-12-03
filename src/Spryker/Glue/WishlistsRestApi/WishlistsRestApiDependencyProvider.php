@@ -68,6 +68,8 @@ class WishlistsRestApiDependencyProvider extends AbstractBundleDependencyProvide
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Glue\WishlistsRestApiExtension\Dependency\Plugin\RestWishlistItemsAttributesMapperPluginInterface>
      */
     protected function getRestWishlistItemsAttributesMapperPlugins(): array
@@ -76,6 +78,8 @@ class WishlistsRestApiDependencyProvider extends AbstractBundleDependencyProvide
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Glue\WishlistsRestApiExtension\Dependency\Plugin\WishlistItemRequestMapperPluginInterface>
      */
     protected function getWishlistItemRequestMapperPlugins(): array
