@@ -18,8 +18,8 @@ use Spryker\Glue\WishlistsRestApi\Api\Storefront\Mapper\WishlistsResourceMapper;
 
 /**
  * Replaces the legacy `WishlistRelationshipByResourceIdPlugin` for `/customers/{customerReference}?include=wishlists`.
- * Fetches the wishlist collection for each parent customer and emits one
- * `WishlistsStorefrontResource` per wishlist.
+ * Fetches the wishlist collection of the parent customer that is the authenticated customer and emits one
+ * `WishlistsStorefrontResource` per wishlist. Other parent customers get no wishlists.
  */
 class CustomersWishlistsRelationshipResolver extends AbstractRelationshipResolver
 {
@@ -37,7 +37,7 @@ class CustomersWishlistsRelationshipResolver extends AbstractRelationshipResolve
         $resources = [];
 
         foreach ($this->getParentResources() as $parent) {
-            if (!$parent instanceof CustomersStorefrontResource || $parent->customerReference === null) {
+            if (!$parent instanceof CustomersStorefrontResource || !$this->isAuthenticatedCustomer($parent->customerReference)) {
                 continue;
             }
 
@@ -54,5 +54,14 @@ class CustomersWishlistsRelationshipResolver extends AbstractRelationshipResolve
         }
 
         return $resources;
+    }
+
+    protected function isAuthenticatedCustomer(?string $customerReference): bool
+    {
+        if ($customerReference === null || !$this->hasRequest() || !$this->hasCustomer()) {
+            return false;
+        }
+
+        return $this->getCustomer()->getCustomerReference() === $customerReference;
     }
 }

@@ -1,5 +1,6 @@
 namespace: WishistsRestApi
 include:
+    - tests/SprykerTest/Glue/WishlistsRestApi
     - tests/SprykerTest/Zed/WishlistsRestApi
 paths:
     tests: tests
